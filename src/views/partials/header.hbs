@@ -1,0 +1,96 @@
+<nav class="w-full py-5 fixed top-0 left-0 z-50 bg-white">
+  <div class="max-w-7xl mx-auto px-5 flex justify-between items-center">
+    <a href="#home" class="text-2xl md:text-3xl font-bold">Rizqi Kafa</a>
+
+    <button
+      id="menu-btn"
+      class="block lg:hidden text-gray-700 text-2xl focus:outline-none"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <ul
+      id="menu"
+      class="hidden lg:flex gap-7 justify-end items-center text-gray-600 text-sm font-medium"
+    >
+      <li><a href="#techs" class="hover:text-gray-950">Tech Stacks</a></li>
+      <li><a
+          href="#experiences"
+          class="hover:text-gray-950"
+        >Experiences</a></li>
+      <li><a href="#projects" class="hover:text-gray-950">Projects</a></li>
+      <li class="py-2 px-4 whatsapp rounded-lg font-bold text-white">
+        <a href="https://wa.me/+6285155484801" target="_blank">
+          <i class="fa-brands fa-whatsapp mr-2"></i>Lets Talk
+        </a>
+      </li>
+      <li class="py-2 px-4 bg-gray-950 rounded-lg font-bold text-white">
+        <a href="/assets/document/cv-rizqikafa.pdf" target="_blank" download>
+          <i class="fa-solid fa-file-arrow-down mr-2"></i>Download CV
+        </a>
+      </li>
+
+      {{#if isLogin}}
+        <li class="py-2 px-4 bg-red-500 rounded-lg font-bold text-white">
+          <a href="/logout">Logout</a>
+        </li>
+      {{else}}
+        <li class="py-2 px-4 bg-teal-700 rounded-lg font-bold text-white">
+          <a href="/login">Login</a>
+        </li>
+      {{/if}}
+    </ul>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="hidden lg:hidden bg-white shadow-inner border-t border-gray-200"
+  >
+    <ul
+      class="flex flex-col items-end gap-3 px-5 py-4 text-gray-700 text-sm font-medium"
+    >
+      <li><a href="#techs" class="block w-full py-1">Tech Stacks</a></li>
+      <li><a href="#experiences" class="block w-full py-1">Experiences</a></li>
+      <li><a href="#projects" class="block w-full py-1">Projects</a></li>
+      <li>
+        <a
+          href="https://wa.me/+6285155484801"
+          target="_blank"
+          class="block w-full py-2 px-4 whatsapp rounded-lg font-bold text-white text-center"
+        >
+          <i class="fa-brands fa-whatsapp mr-2"></i>Lets Talk
+        </a>
+      </li>
+      <li>
+        <a
+          href="/assets/document/cv-rizqikafa.pdf"
+          target="_blank"
+          download
+          class="block w-full py-2 px-4 bg-gray-950 rounded-lg font-bold text-white text-center"
+        >
+          <i class="fa-solid fa-file-arrow-down mr-2"></i>Download CV
+        </a>
+      </li>
+
+      {{#if isLogin}}
+        <li>
+          <a
+            href="/logout"
+            class="block w-full py-2 px-4 bg-red-500 rounded-lg font-bold text-white text-center"
+          >
+            Logout
+          </a>
+        </li>
+      {{else}}
+        <li>
+          <a
+            href="/login"
+            class="block w-full py-2 px-4 bg-teal-700 rounded-lg font-bold text-white text-center"
+          >
+            Login
+          </a>
+        </li>
+      {{/if}}
+    </ul>
+  </div>
+</nav>

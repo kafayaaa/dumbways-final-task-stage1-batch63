@@ -1,0 +1,219 @@
+<div class="flex justify-center items-center w-full h-screen">
+  <div
+    class="w-xl p-20 flex flex-col items-center justify-center md:shadow-md rounded-xl gap-10"
+  >
+    <h1 class="text-3xl font-bold uppercase">EDIT {{title}}</h1>
+    <form
+      action="/update-data/{{title}}/{{data.id}}"
+      class="w-full flex flex-col items-stretch justify-center gap-8"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+      <input type="hidden" name="id" value="{{data.id}}" />
+      <input type="hidden" name="oldImg" value="{{data.img}}" />
+
+      {{#if (or (eq title "tech") (eq title "project"))}}
+        <div class="flex flex-col gap-2">
+          <label for="name" class="font-bold">Name</label>
+          <input
+            type="text"
+            name="name"
+            id="name"
+            class="p-3 border-2 border-gray-200 rounded-lg"
+            value="{{data.name}}"
+            required
+          />
+        </div>
+      {{/if}}
+
+      {{#if (eq title "experience")}}
+        <div class="flex flex-col gap-2">
+          <label for="position" class="font-bold">Position</label>
+          <input
+            type="text"
+            name="position"
+            id="position"
+            class="p-3 border-2 border-gray-200 rounded-lg"
+            value="{{data.position}}"
+            required
+          />
+        </div>
+      {{/if}}
+
+      {{#if (eq title "experience")}}
+        <div class="flex flex-col gap-2">
+          <label for="company" class="font-bold">Company</label>
+          <input
+            type="text"
+            name="company"
+            id="company"
+            class="p-3 border-2 border-gray-200 rounded-lg"
+            value="{{data.company}}"
+            required
+          />
+        </div>
+      {{/if}}
+
+      {{#if (eq title "experience")}}
+        <div class="flex flex-col gap-2">
+          <label for="time" class="font-bold">Time</label>
+          <input
+            type="text"
+            name="time"
+            id="time"
+            class="p-3 border-2 border-gray-200 rounded-lg"
+            value="{{data.time}}"
+            required
+          />
+        </div>
+      {{/if}}
+
+      {{#if (or (eq title "project") (eq title "experience"))}}
+        <div class="flex flex-col gap-2">
+          <label class="font-bold">Tech</label>
+          <div class="grid grid-flow-col grid-rows-3 gap-3">
+            <div class="flex gap-2">
+              <input
+                type="checkbox"
+                name="tech"
+                id="html"
+                value="HTML"
+                class="p-3 border-2 border-gray-200 rounded-lg"
+                {{isChecked data.tech "HTML"}}
+              />
+              <label for="html">HTML</label>
+            </div>
+            <div class="flex gap-2">
+              <input
+                type="checkbox"
+                name="tech"
+                id="css"
+                value="CSS"
+                class="p-3 border-2 border-gray-200 rounded-lg"
+                {{isChecked data.tech "CSS"}}
+              />
+              <label for="css">CSS</label>
+            </div>
+            <div class="flex gap-2">
+              <input
+                type="checkbox"
+                name="tech"
+                id="javascript"
+                value="Javascript"
+                class="p-3 border-2 border-gray-200 rounded-lg"
+                {{isChecked data.tech "Javascript"}}
+              />
+              <label for="javascript">Javascript</label>
+            </div>
+            <div class="flex gap-2">
+              <input
+                type="checkbox"
+                name="tech"
+                id="bootstrap"
+                value="Bootstrap"
+                class="p-3 border-2 border-gray-200 rounded-lg"
+                {{isChecked data.tech "Bootstrap"}}
+              />
+              <label for="bootstrap">Bootstrap</label>
+            </div>
+            <div class="flex gap-2">
+              <input
+                type="checkbox"
+                name="tech"
+                id="tailwindcss"
+                value="Tailwind CSS"
+                class="p-3 border-2 border-gray-200 rounded-lg"
+                {{isChecked data.tech "Tailwind CSS"}}
+              />
+              <label for="tailwindcss">Tailwind CSS</label>
+            </div>
+            <div class="flex gap-2">
+              <input
+                type="checkbox"
+                name="tech"
+                id="nodejs"
+                value="Node JS"
+                class="p-3 border-2 border-gray-200 rounded-lg"
+                {{isChecked data.tech "Node JS"}}
+              />
+              <label for="nodejs">Node JS</label>
+            </div>
+            <div class="flex gap-2">
+              <input
+                type="checkbox"
+                name="tech"
+                id="expressjs"
+                value="Express JS"
+                class="p-3 border-2 border-gray-200 rounded-lg"
+                {{isChecked data.tech "Express JS"}}
+              />
+              <label for="expressjs">Express JS</label>
+            </div>
+            <div class="flex gap-2">
+              <input
+                type="checkbox"
+                name="tech"
+                id="laravel"
+                value="Laravel"
+                class="p-3 border-2 border-gray-200 rounded-lg"
+                {{isChecked data.tech "Laravel"}}
+              />
+              <label for="laravel">Laravel</label>
+            </div>
+          </div>
+        </div>
+      {{/if}}
+
+      {{#if (eq title "project")}}
+        <div class="flex flex-col gap-2">
+          <label for="repository" class="font-bold">Repository</label>
+          <input
+            type="text"
+            name="repository"
+            id="repository"
+            class="p-3 border-2 border-gray-200 rounded-lg"
+            value="{{data.repository}}"
+            required
+          />
+        </div>
+      {{/if}}
+
+      {{#if (or (eq title "project") (eq title "experience"))}}
+        <div class="flex flex-col gap-2">
+          <label for="desc" class="font-bold">Description</label>
+          <textarea
+            type="text"
+            name="desc"
+            id="desc"
+            rows="5"
+            class="p-3 border-2 border-gray-200 rounded-lg"
+            placeholder="separate with &quot;&quot for Experience section"
+            required
+          >{{data.desc}}</textarea>
+        </div>
+      {{/if}}
+
+      {{#if
+        (or3 (eq title "tech") (eq title "project") (eq title "experience"))
+      }}
+        <div class="flex flex-col gap-2">
+          <label for="img" class="font-bold">Image</label>
+          <input
+            type="file"
+            name="img"
+            id="img"
+            class="p-3 bg-gray-950 text-white rounded-lg"
+            accept="image/*"
+          />
+        </div>
+      {{/if}}
+
+      <button
+        type="submit"
+        class="py-3 px-6 bg-gray-950 rounded-lg font-bold text-white"
+      >
+        UPDATE
+      </button>
+    </form>
+  </div>
+</div>
